@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bootstrap Vertical Forms Guide</title>
+<link rel="stylesheet" href="bootstrap.min.css">
+<style>
+  body { background: linear-gradient(160deg,#f3edff,#fff6e8 60%,#e8f8f6); min-height:100vh; }
+  header { background: linear-gradient(100deg,#5b2ebf,#c2255c); color:#fff; }
+  .nav-pills .nav-link { font-weight:600; color:#5b2ebf; }
+  .nav-pills .nav-link.active { background:#5b2ebf; color:#fff; }
+  pre.code, .editor { background:#1e1835; color:#f4f0ff; border-radius:.75rem; }
+  pre.code { padding:1rem; overflow:auto; margin:0; }
+  pre.code, .editor textarea, .editor pre, #mirror {
+    font-family: Consolas, "Cascadia Code", "DejaVu Sans Mono", monospace; font-size:14px; line-height:22px; tab-size:2; }
+  .hl-b { color:#8be9fd; } .hl-t { color:#ff8fb8; font-weight:bold; } .hl-a { color:#8ef0a7; }
+  .hl-s { color:#ffd866; } .hl-c { color:#a89fc9; font-style:italic; }
+  .editor { position:relative; height:360px; }
+  .editor textarea, .editor pre {
+    position:absolute; inset:0; width:100%; height:100%; margin:0; padding:12px; border:0; white-space:pre; overflow:auto; letter-spacing:0; }
+  .editor pre { pointer-events:none; overflow:hidden; }
+  .editor textarea { background:transparent; color:transparent; caret-color:#fff; resize:none; outline:0; }
+  .editor textarea::selection { background:rgba(139,233,253,.3); }
+  .editor:focus-within { box-shadow:0 0 0 .25rem rgba(91,46,191,.4); }
+  #mirror { position:absolute; visibility:hidden; white-space:pre; }
+  #popup { position:absolute; z-index:10; min-width:210px; max-height:200px; overflow:auto; }
+  #popup button { font-family:monospace; padding:.3rem .75rem; }
+  iframe { width:100%; border:2px dashed #5b2ebf; border-radius:.75rem; background:#fff; }
+  #preview { height:360px; }
+  .check-ok { color:#146c43; font-weight:600; } .check-no { color:#6c757d; }
+</style>
+</head>
+<body>
+<header class="py-4 mb-4">
+  <div class="container">
+    <h1 class="mb-1">Bootstrap Vertical Forms</h1>
+    <p class="mb-0">Learn it, try it, and see your code change the page instantly.</p>
+  </div>
+</header>
+
+<main class="container pb-5">
+  <div id="cssWarning" class="alert alert-danger d-none">Bootstrap was not found. Keep <b>bootstrap.min.css</b> in the same folder as this page.</div>
+
+  <ul class="nav nav-pills gap-2 mb-4">
+    <li class="nav-item"><button class="nav-link active" data-tab="learn">1. Learn</button></li>
+    <li class="nav-item"><button class="nav-link" data-tab="labels">2. The two labels</button></li>
+    <li class="nav-item"><button class="nav-link" data-tab="practice">3. Practice</button></li>
+  </ul>
+
+  <section id="learn">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <h2 class="h4">The form</h2>
+        <pre class="code" id="learnCode"></pre>
+      </div>
+      <div class="col-lg-5">
+        <h2 class="h4">The result</h2>
+        <iframe id="learnPreview" sandbox="allow-same-origin" title="Result of the form" style="height:300px"></iframe>
+      </div>
+    </div>
+    <p class="mt-4">A <b>vertical form</b> stacks its fields from top to bottom. It is Bootstrap's default form layout.</p>
+    <div class="table-responsive">
+      <table class="table table-bordered bg-white">
+        <thead class="table-warning"><tr><th>In the code</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>&lt;form&gt;</code></td><td>Groups the fields together.</td></tr>
+          <tr><td><code>&lt;div&gt;</code></td><td>Wraps one field and its label.</td></tr>
+          <tr><td><code>&lt;label&gt;</code></td><td>The text that names a field.</td></tr>
+          <tr><td><code>&lt;input type="text"&gt;</code></td><td>A box to type in.</td></tr>
+          <tr><td><code>&lt;input type="checkbox"&gt;</code></td><td>A box to tick.</td></tr>
+          <tr><td><code>&lt;button&gt;</code></td><td>The button of the form.</td></tr>
+          <tr><td><code>for</code> and <code>id</code></td><td>Same value on both = the label is linked to the input.</td></tr>
+          <tr><td><code>m-4</code></td><td>Margin on all four sides (1.5rem).</td></tr>
+          <tr><td><code>mb-3</code></td><td>Bottom margin (1rem), which separates the fields.</td></tr>
+          <tr><td><code>form-label</code></td><td>Label of a text input.</td></tr>
+          <tr><td><code>form-control</code></td><td>Styles the text input and makes it full width.</td></tr>
+          <tr><td><code>form-check-input</code></td><td>Styles the checkbox.</td></tr>
+          <tr><td><code>form-check-label</code></td><td>Label of a checkbox.</td></tr>
+          <tr><td><code>btn btn-primary</code></td><td>Button shape + blue color.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="labels" class="d-none">
+    <h2 class="h4"><code>.form-label</code> vs <code>.form-check-label</code></h2>
+    <div class="table-responsive">
+      <table class="table table-bordered bg-white">
+        <thead class="table-warning"><tr><th></th><th><code>.form-label</code></th><th><code>.form-check-label</code></th></tr></thead>
+        <tbody>
+          <tr><th>Used with</th><td>Text input (<code>.form-control</code>)</td><td>Checkbox (<code>.form-check-input</code>)</td></tr>
+          <tr><th>Position in HTML</th><td><b>Before</b> the input</td><td><b>After</b> the input</td></tr>
+          <tr><th>On screen</th><td>Above the box, because the input takes a full line</td><td>Beside the checkbox, because both fit on one line</td></tr>
+          <tr><th>CSS it adds here</th><td><code>margin-bottom: 0.5rem</code> (a small gap above the box)</td><td>No visible style here. It names the label as a checkbox label, and Bootstrap targets it when the checkbox changes state.</td></tr>
+          <tr><th>Clicking the linked label</th><td>Puts the cursor in the text box</td><td>Ticks or unticks the checkbox</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="alert alert-info">The <b>class</b> only controls the look. The click behaviour comes from <code>for="..."</code> matching <code>id="..."</code>. In your form, the second "Email" label has no <code>for</code>, so clicking it does nothing.</div>
+
+    <h3 class="h5 mt-4">Experiment: change the classes and the order</h3>
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="mb-3"><label class="form-label" for="textClass">Class on the text input's label</label>
+          <select class="form-select" id="textClass"><option selected>form-label</option><option>form-check-label</option><option value="">no class</option></select></div>
+        <div class="mb-3"><label class="form-label" for="checkClass">Class on the checkbox's label</label>
+          <select class="form-select" id="checkClass"><option>form-label</option><option selected>form-check-label</option><option value="">no class</option></select></div>
+        <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="linked" checked><label class="form-check-label" for="linked">Link labels with for / id</label></div>
+        <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="swap"><label class="form-check-label" for="swap">Put the checkbox label before the checkbox</label></div>
+        <pre class="code" id="labCode"></pre>
+      </div>
+      <div class="col-lg-5">
+        <iframe id="labPreview" sandbox="allow-same-origin" title="Label experiment result" style="height:220px"></iframe>
+        <p class="mt-2 mb-1">Try clicking each label. Measured bottom margins:</p>
+        <ul id="measure"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="practice" class="d-none">
+    <div class="d-flex flex-wrap gap-2 mb-3" id="exButtons"></div>
+    <div class="card mb-3 border-0 shadow-sm"><div class="card-body">
+      <h2 class="h5" id="exTitle"></h2>
+      <p id="exText"></p>
+      <ul class="list-unstyled mb-0" id="checks" aria-live="polite"></ul>
+      <div class="alert alert-success mt-3 mb-0 d-none" id="done">Well done! Exercise complete.</div>
+    </div></div>
+    <div class="row g-3">
+      <div class="col-lg-6">
+        <div class="d-flex justify-content-between"><b>Your code</b><span class="text-success" id="saved">Autosave on</span></div>
+        <div class="position-relative">
+          <div class="editor">
+            <pre aria-hidden="true" id="highlight"></pre>
+            <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-label="Code editor"></textarea>
+          </div>
+          <div id="popup" class="list-group shadow d-none"></div>
+          <span id="mirror"></span>
+        </div>
+        <small class="text-muted">Type <code>&lt;</code> or inside <code>class=""</code> for suggestions. Tags and quotes close by themselves. ↑ ↓ to choose, Enter or Tab to accept, Esc to close (Esc then Tab leaves the editor).</small>
+      </div>
+      <div class="col-lg-6">
+        <b>Live result</b>
+        <iframe id="preview" sandbox="allow-same-origin" title="Live result of your code"></iframe>
+      </div>
+    </div>
+    <div class="d-flex gap-2 mt-3">
+      <button class="btn btn-outline-primary" id="solutionBtn">Show solution</button>
+      <button class="btn btn-outline-danger" id="resetBtn">Reset this exercise</button>
+    </div>
+    <pre class="code mt-3 d-none" id="solution"></pre>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* ---------- Only what appears in the form ---------- */
+const TAGS = ['form', 'div', 'label', 'input', 'button'];
+const ATTRS = ['class', 'for', 'id', 'type'];
+const TYPES = ['text', 'checkbox'];
+const CLASSES = ['m-4', 'mb-3', 'form-label', 'form-control', 'form-check-input', 'form-check-label', 'btn', 'btn-primary'];
+
+const TEXT_FIELD = `  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input type="text" class="form-control" id="email">
+  </div>`;
+const SECOND_FIELD = `  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input type="text" class="form-control">
+  </div>`;
+const CHECK_FIELD = `  <div class="mb-3">
+    <input type="checkbox" class="form-check-input" id="check">
+    <label for="check" class="form-check-label">Remember me</label>
+  </div>`;
+const BUTTON = `  <button class="btn btn-primary">Sign in</button>`;
+const wrap = (...parts) => `<form class="m-4">\n${parts.join('\n')}\n</form>`;
+const FULL = wrap(TEXT_FIELD, SECOND_FIELD, CHECK_FIELD, BUTTON);
+
+/* ---------- Syntax colors ---------- */
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const span = (c, s) => `<span class="hl-${c}">${esc(s)}</span>`;
+function highlight(src) {
+  return src.split(/(<!--[\s\S]*?(?:-->|$)|<\/?[a-zA-Z][^<>]*>?)/).map((part, i) => {
+    if (i % 2 === 0) return esc(part);
+    if (part.startsWith('<!--')) return span('c', part);
+    const m = part.match(/^(<\/?)([\w-]+)([\s\S]*)$/);
+    const rest = m[3].replace(/("[^"]*"?|'[^']*'?)|([^\s=\/>"']+)|([\s\S])/g,
+      (x, str, attr, other) => str ? span('s', str) : attr ? span('a', attr) : span('b', other));
+    return span('b', m[1]) + span('t', m[2]) + rest;
+  }).join('');
+}
+
+/* ---------- Previews ---------- */
+const CSS_LINKS = `<link rel="stylesheet" href="${new URL('bootstrap.min.css', location.href).href}">`;
+function makePreview(frame) {
+  let html = '', ready = false, after = null;
+  const paint = () => { if (!ready) return; frame.contentDocument.body.innerHTML = html; if (after) after(frame.contentDocument); };
+  frame.addEventListener('load', () => { ready = true; paint(); });
+  frame.srcdoc = `<!DOCTYPE html><html><head><meta charset="utf-8">${CSS_LINKS}</head><body></body></html>`;
+  return (code, callback) => { html = code; after = callback; paint(); };
+}
+
+/* ---------- Tabs ---------- */
+document.querySelectorAll('[data-tab]').forEach(btn => btn.onclick = () => {
+  document.querySelectorAll('[data-tab]').forEach(b => {
+    b.classList.toggle('active', b === btn);
+    $(b.dataset.tab).classList.toggle('d-none', b !== btn);
+  });
+  hidePopup();
+  if (btn.dataset.tab === 'labels') drawLab();
+});
+
+/* ---------- Learn ---------- */
+$('learnCode').innerHTML = highlight(FULL);
+makePreview($('learnPreview'))(FULL);
+
+/* ---------- Label experiment ---------- */
+const showLab = makePreview($('labPreview'));
+function drawLab() {
+  const linked = $('linked').checked;
+  const cls = v => v ? ` class="${v}"` : '';
+  const text = `  <div class="mb-3">
+    <label${linked ? ' for="email"' : ''}${cls($('textClass').value)}>Email</label>
+    <input type="text" class="form-control" id="email">
+  </div>`;
+  const input = `    <input type="checkbox" class="form-check-input" id="check">`;
+  const label = `    <label${linked ? ' for="check"' : ''}${cls($('checkClass').value)}>Remember me</label>`;
+  const check = `  <div class="mb-3">\n${($('swap').checked ? [label, input] : [input, label]).join('\n')}\n  </div>`;
+  const code = wrap(text, check);
+  $('labCode').innerHTML = highlight(code);
+  showLab(code, doc => {
+    const names = ['Text input label', 'Checkbox label'];
+    $('measure').innerHTML = [...doc.querySelectorAll('label')]
+      .map((l, i) => `<li>${names[i]}: <b>${doc.defaultView.getComputedStyle(l).marginBottom}</b></li>`).join('');
+  });
+}
+['textClass', 'checkClass', 'linked', 'swap'].forEach(id => $(id).addEventListener('change', drawLab));
+
+/* ---------- Exercises ---------- */
+const has = (d, s) => !!d.querySelector(s);
+const labelText = (d, s, t) => d.querySelector(s)?.textContent.trim() === t;
+const linkedPair = (d, input) => {
+  const i = d.querySelector(input);
+  return !!i?.id && [...d.querySelectorAll('label')].some(l => l.htmlFor === i.id);
+};
+const textChecks = [
+  ['A div with class mb-3', d => has(d, 'div.mb-3')],
+  ['A label inside it with class form-label and the text Email', d => labelText(d, 'div.mb-3 > label.form-label', 'Email')],
+  ['A text input inside it with class form-control', d => has(d, 'div.mb-3 > input[type="text"].form-control')],
+  ['The input has id="email" and the label has for="email"', d => has(d, 'label[for="email"]') && has(d, 'input#email[type="text"]')],
+  ['The label comes before the input', d => has(d, 'label.form-label + input.form-control')]
+];
+const checkChecks = [
+  ['A div with class mb-3', d => has(d, 'div.mb-3')],
+  ['A checkbox with class form-check-input and id="check"', d => has(d, 'div.mb-3 > input#check[type="checkbox"].form-check-input')],
+  ['A label with class form-check-label and the text Remember me', d => labelText(d, 'div.mb-3 > label.form-check-label', 'Remember me')],
+  ['The label has for="check"', d => has(d, 'label.form-check-label[for="check"]')],
+  ['The label comes after the checkbox', d => has(d, 'input.form-check-input + label.form-check-label')]
+];
+const EXERCISES = [
+  { title: 'The form', text: 'Create a form with a margin of 4 on all sides.', start: '', solution: '<form class="m-4">\n</form>',
+    checks: [['A form tag', d => has(d, 'form')], ['The form has class m-4', d => has(d, 'form.m-4')]] },
+  { title: 'Email field', text: 'Inside the form, add an Email text field with its label.', start: wrap('  '), solution: wrap(TEXT_FIELD),
+    checks: [['Everything is inside form.m-4', d => has(d, 'form.m-4 > div.mb-3 > input')], ...textChecks] },
+  { title: 'Checkbox', text: 'Add a "Remember me" checkbox.', start: wrap('  '), solution: wrap(CHECK_FIELD),
+    checks: [['Everything is inside form.m-4', d => has(d, 'form.m-4 > div.mb-3 > input')], ...checkChecks] },
+  { title: 'Button', text: 'Add a blue "Sign in" button.', start: wrap('  '), solution: wrap(BUTTON),
+    checks: [['A button inside form.m-4', d => has(d, 'form.m-4 button')], ['It has classes btn and btn-primary', d => has(d, 'button.btn.btn-primary')],
+             ['Its text is Sign in', d => labelText(d, 'button', 'Sign in')]] },
+  { title: 'Fix the label', text: 'Clicking this label does nothing, and it has no style. Link it using the value "email" and give it the correct class.',
+    start: wrap('  <div class="mb-3">\n    <label>Email</label>\n    <input type="text" class="form-control">\n  </div>'), solution: wrap(TEXT_FIELD),
+    checks: [['The label has class form-label', d => has(d, 'label.form-label')], ['The input is linked to the label', d => linkedPair(d, 'input[type="text"]')],
+             ['Both use the value email', d => has(d, 'label[for="email"]') && has(d, 'input#email')]] },
+  { title: 'Final challenge', text: 'Build the whole form: an Email field linked with "email", a Remember me checkbox linked with "check", and a Sign in button.', start: '',
+    solution: wrap(TEXT_FIELD, CHECK_FIELD, BUTTON),
+    checks: [['A form with class m-4', d => has(d, 'form.m-4')],
+             ['Linked Email field in a div.mb-3', d => textChecks.every(c => c[1](d))],
+             ['Linked checkbox in a div.mb-3', d => checkChecks.every(c => c[1](d))],
+             ['Blue Sign in button inside the form', d => has(d, 'form button.btn.btn-primary') && labelText(d, 'button', 'Sign in')]] },
+  { title: 'Playground', text: 'Free practice. Change anything and watch the result.', start: FULL, solution: FULL, checks: [] }
+];
+
+/* ---------- Storage (autosave) ---------- */
+const KEY = 'vforms-guide:';
+const load = k => { try { return localStorage.getItem(KEY + k); } catch { return null; } };
+const save = (k, v) => { try { localStorage.setItem(KEY + k, v); return true; } catch { return false; } };
+const memory = {};
+
+const editor = $('code'), showCode = makePreview($('preview'));
+let current = Math.min(Math.max(Number(load('current')) || 0, 0), EXERCISES.length - 1);
+
+function update() {
+  const code = editor.value, ex = EXERCISES[current];
+  memory[current] = code;
+  $('saved').textContent = save('code' + current, code) ? 'Saved ✓' : 'Saving is blocked by the browser';
+  $('highlight').innerHTML = highlight(code) + '\n ';
+  syncScroll();
+  showCode(code);
+  const doc = new DOMParser().parseFromString(code, 'text/html');
+  const results = ex.checks.map(([text, test]) => [text, test(doc)]);
+  $('checks').innerHTML = results.map(([t, ok]) => `<li class="${ok ? 'check-ok' : 'check-no'}">${ok ? '✅' : '⬜'} ${esc(t)}</li>`).join('');
+  const passed = results.length > 0 && results.every(r => r[1]);
+  $('done').classList.toggle('d-none', !passed);
+  if (ex.checks.length) save('done' + current, passed ? '1' : '');
+  document.querySelectorAll('#exButtons button').forEach((b, i) => {
+    const complete = i === current ? passed : load('done' + i) === '1';
+    b.className = `btn btn-sm ${i === current ? 'btn-primary' : complete ? 'btn-success' : 'btn-outline-primary'}`;
+    b.textContent = `${complete ? '✓ ' : ''}${EXERCISES[i].title}`;
+  });
+}
+function openExercise(i) {
+  current = i; save('current', i); hidePopup();
+  const ex = EXERCISES[i];
+  editor.value = memory[i] ?? load('code' + i) ?? ex.start;
+  editor.scrollTop = editor.scrollLeft = 0;
+  $('exTitle').textContent = ex.title;
+  $('exText').textContent = ex.text;
+  $('solution').classList.add('d-none');
+  $('solution').innerHTML = highlight(ex.solution);
+  $('solutionBtn').textContent = 'Show solution';
+  update();
+}
+$('solutionBtn').onclick = () => {
+  const hidden = $('solution').classList.toggle('d-none');
+  $('solutionBtn').textContent = hidden ? 'Show solution' : 'Hide solution';
+};
+$('resetBtn').onclick = () => {
+  if (!confirm('Replace your code with the starting code?')) return;
+  editor.value = EXERCISES[current].start; update(); hidePopup();
+};
+
+/* ---------- Autocomplete ---------- */
+const popup = $('popup');
+let items = [], selected = 0, context = null, accepting = false, escaped = false;
+function hidePopup() { popup.classList.add('d-none'); items = []; }
+function findContext() {
+  if (editor.selectionStart !== editor.selectionEnd) return null;
+  const before = editor.value.slice(0, editor.selectionStart);
+  let m;
+  if ((m = before.match(/<[a-zA-Z][^<>]*\sclass="([^"<>]*)$/))) {
+    const words = m[1].split(/\s+/), part = words.pop();
+    return { kind: 'class', part, list: CLASSES.filter(c => !words.includes(c)) };
+  }
+  if ((m = before.match(/<input[^<>]*\stype="([^"<>]*)$/))) return { kind: 'type', part: m[1], list: TYPES };
+  if ((m = before.match(/<(\/?)([a-zA-Z]*)$/)))
+    return { kind: m[1] ? 'close' : 'tag', part: m[2], list: m[1] ? TAGS.filter(t => t !== 'input') : TAGS };
+  if ((m = before.match(/<[a-zA-Z]+(?:\s+[\w-]+(?:="[^"<>]*")?)*\s+([a-zA-Z]+)$/))) return { kind: 'attr', part: m[1], list: ATTRS };
+  return null;
+}
+function suggest() {
+  context = findContext();
+  if (!context) return hidePopup();
+  const p = context.part.toLowerCase();
+  items = context.list.filter(x => x.startsWith(p));
+  // A finished value needs no suggestion, so Enter works normally
+  if (!items.length || ((context.kind === 'class' || context.kind === 'type') && items.length === 1 && items[0] === p)) return hidePopup();
+  selected = 0; drawPopup();
+}
+function drawPopup() {
+  popup.innerHTML = '';
+  items.forEach((item, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'list-group-item list-group-item-action' + (i === selected ? ' active' : '');
+    b.textContent = item;
+    b.onmousedown = e => { e.preventDefault(); accept(i); };
+    popup.appendChild(b);
+  });
+  popup.classList.remove('d-none');
+  const lines = editor.value.slice(0, editor.selectionStart).split('\n');
+  $('mirror').textContent = lines[lines.length - 1];
+  const left = 12 + $('mirror').offsetWidth - editor.scrollLeft;
+  let top = 12 + lines.length * 22 - editor.scrollTop;
+  if (top + popup.offsetHeight > editor.clientHeight && top - 22 > popup.offsetHeight) top -= popup.offsetHeight + 22;
+  popup.style.left = Math.max(0, Math.min(left, editor.clientWidth - popup.offsetWidth)) + 'px';
+  popup.style.top = top + 'px';
+  popup.children[selected].scrollIntoView({ block: 'nearest' });
+}
+function insert(text, back = 0) {
+  // execCommand keeps Ctrl+Z working
+  if (!document.execCommand('insertText', false, text)) {
+    editor.setRangeText(text, editor.selectionStart, editor.selectionEnd, 'end');
+    update();
+  }
+  const pos = editor.selectionStart - back;
+  editor.setSelectionRange(pos, pos);
+}
+function accept(i) {
+  const word = items[i], { kind, part } = context;
+  const end = editor.selectionStart, next = editor.value[end] || '';
+  let text = word, back = 0;
+  if (kind === 'tag' && (next === '' || next === '\n' || next === '<')) {
+    text = word === 'input' ? 'input>' : `${word}></${word}>`;
+    back = text.length - word.length;
+  }
+  if (kind === 'close' && next !== '>') text += '>';
+  if (kind === 'attr' && next !== '=') { text += '=""'; back = 1; }
+  accepting = true;
+  editor.focus();
+  editor.setSelectionRange(end - part.length, end);
+  insert(text, back);
+  accepting = false;
+  hidePopup();
+  if (kind === 'attr') suggest();
+}
+
+/* ---------- Auto-close tags and quotes ---------- */
+// Names of the tags that are opened in this text and not closed yet
+function openTags(text) {
+  const stack = [];
+  for (const m of text.matchAll(/<(\/?)([a-zA-Z][\w-]*)(?:[^<>"']|"[^"]*"|'[^']*')*>/g)) {
+    const name = m[2].toLowerCase();
+    if (m[1]) { const i = stack.lastIndexOf(name); if (i >= 0) stack.length = i; }
+    else if (name !== 'input' && !m[0].endsWith('/>')) stack.push(name);
+  }
+  return stack;
+}
+const countOf = (text, re) => (text.match(re) || []).length;
+let skip = ''; // rest of a closing tag that was completed for you
+function autoClose(key) {
+  if (key === 'Shift') return false;
+  if (skip && key === skip[0]) { skip = skip.slice(1); return true; }
+  skip = '';
+  const start = editor.selectionStart;
+  if (start !== editor.selectionEnd) return false;
+  const value = editor.value, before = value.slice(0, start), after = value.slice(start);
+  const inTag = /<[a-zA-Z](?:[^<>"]|"[^"]*")*(?:"[^"<>]*)?$/.test(before);
+  const inQuotes = inTag && countOf(before.slice(before.lastIndexOf('<')), /"/g) % 2 === 1;
+  const move = n => editor.setSelectionRange(editor.selectionStart + n, editor.selectionStart + n);
+
+  if (key === '"' && inTag) {
+    if (inQuotes && after[0] === '"') move(1);           // step over the closing quote
+    else if (!inQuotes && /=$/.test(before)) insert('""', 1);
+    else return false;
+  } else if (key === '>' && inTag && !inQuotes) {
+    if (after[0] === '>') move(1); else insert('>');
+    const done = editor.value.slice(0, editor.selectionStart);
+    const m = done.match(/<([a-zA-Z][\w-]*)(?:[^<>"']|"[^"]*"|'[^']*')*>$/);
+    if (m && m[1].toLowerCase() !== 'input' && !m[0].endsWith('/>')) {
+      const opens = countOf(editor.value, new RegExp(`<${m[1]}(?![\\w-])`, 'gi'));
+      const closes = countOf(editor.value, new RegExp(`</${m[1]}\\s*>`, 'gi'));
+      if (opens > closes) { const tag = `</${m[1]}>`; insert(tag, tag.length); }
+    }
+  } else if (key === '/' && before.endsWith('<')) {
+    const name = openTags(before.slice(0, -1)).pop();
+    if (!name) return false;
+    const existing = after.match(new RegExp(`^\\s*</${name}>`, 'i'));
+    if (existing) {                                       // already closed: jump past it
+      editor.setSelectionRange(start - 1, start);
+      document.execCommand('delete');
+      move(existing[0].length);
+    } else insert(after[0] === '>' ? '/' + name : `/${name}>`);
+    skip = name + '>';
+  } else if (key === 'Backspace' && inQuotes && before.endsWith('"') && after[0] === '"') {
+    editor.setSelectionRange(start - 1, start + 1);
+    document.execCommand('delete');
+  } else return false;
+  return true;
+}
+
+editor.addEventListener('input', () => { update(); if (!accepting) suggest(); });
+function syncScroll() { $('highlight').scrollTop = editor.scrollTop; $('highlight').scrollLeft = editor.scrollLeft; }
+editor.addEventListener('scroll', () => { syncScroll(); hidePopup(); });
+editor.addEventListener('click', () => { skip = ''; hidePopup(); });
+editor.addEventListener('blur', () => { skip = ''; hidePopup(); });
+editor.addEventListener('keydown', e => {
+  if (e.isComposing) return;
+  if (items.length) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      selected = (selected + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length;
+      return drawPopup();
+    }
+    if (e.key === 'Enter' || (e.key === 'Tab' && !e.shiftKey)) { e.preventDefault(); return accept(selected); }
+    if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) hidePopup();
+  }
+  if (!e.ctrlKey && !e.metaKey) {
+    accepting = true;
+    const handled = autoClose(e.key);
+    accepting = false;
+    if (handled) { e.preventDefault(); escaped = false; return suggest(); }
+  }
+  if (e.key === 'Escape') { escaped = true; return hidePopup(); }
+  if (e.key === 'Tab' && !e.shiftKey && !escaped) { e.preventDefault(); insert('  '); }
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const before = editor.value.slice(0, editor.selectionStart), after = editor.value.slice(editor.selectionEnd);
+    const line = before.slice(before.lastIndexOf('\n') + 1), indent = line.match(/^\s*/)[0];
+    const opens = /<(form|div|label|button)\b[^<>]*>$/.test(line);
+    if (opens && after.startsWith('</')) insert('\n' + indent + '  \n' + indent, indent.length + 1);
+    else insert('\n' + indent + (opens ? '  ' : ''));
+  }
+  escaped = false;
+});
+
+/* ---------- Start ---------- */
+EXERCISES.forEach((ex, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.onclick = () => openExercise(i);
+  $('exButtons').appendChild(b);
+});
+openExercise(current);
+window.addEventListener('load', () => {
+  const probe = document.body.appendChild(document.createElement('i'));
+  probe.className = 'd-none';
+  $('cssWarning').classList.toggle('d-none', getComputedStyle(probe).display === 'none');
+  probe.remove();
+});
+</script>
+</body>
+</html>
